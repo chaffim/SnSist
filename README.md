@@ -1,7 +1,7 @@
 ![UnB | FCTE | Engenharia Eletrônica](https://github.com/chaffim/unb/blob/main/logotipos/logoEngenhariaEletronicaFCTEkfg100px.png?raw=true)
 
 # SnSist
-**Sinais e Sistemas para Engenharia (SnSist)**
+**FGA0102 - Sinais e Sistemas para Engenharia ([SnSist](https://github.com/chaffim/SnSist))**
 <br />
 
 *Disciplina Obrigatória de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
