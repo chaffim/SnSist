@@ -31,7 +31,7 @@ Para cursar a disciplina, é necessário ter sido aprovado em **pelo menos uma d
 **Bloco 1 (Cálculo / Equações Diferenciais):**
 - MAT0048 – Equações Diferenciais 1; **OU**
 - FGA0127 – Equações Diferenciais Ordinárias; **OU**
-- MAT0027 – Cálculo 3 (a ser substituído por MAT0026 – Cálculo 2 no novo PPC, em 2027).
+- MAT0027 – Cálculo 3 (a ser substituído em 2027 no novo PPC por MAT0026 – Cálculo 2).
 
 **E**
 
