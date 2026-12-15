@@ -46,4 +46,4 @@ Para cursar a disciplina, é necessário ter sido aprovado em **pelo menos uma d
 
 ### Detalhes sobre a Oferta mais recente na UnB | FCTE:
 
-[SNSIST - Wiki](https://github.com/chaffim/SnSist/wiki)
+[SnSist - Wiki](https://github.com/chaffim/SnSist/wiki)
