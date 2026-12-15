@@ -1,3 +1,5 @@
+![UnB | FCTE | Engenharia Eletrônica](https://github.com/chaffim/unb/blob/main/logotipos/logoEngenhariaEletronicaFCTEkfg100px.png?raw=true)
+
 # SnSist
 **Sinais e Sistemas para Engenharia (SnSist)**
 <br />
