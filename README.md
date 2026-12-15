@@ -1,5 +1,5 @@
-# SnSist
-**Sinais e Sistemas para Engenharia (SnSist)**
+# SNSIST
+**Sinais e Sistemas para Engenharia (SNSIST)**
 <br />
 
 *Disciplina Obrigatória de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
@@ -23,10 +23,22 @@
 
 [SIGAA - Resumo do Componente Curricular (Código: FGA0102)](https://sigaa.unb.br/sigaa/link/public/ensino/visualizarComponente/179018)
 
-Créditos: 6 integralizáveis (90h); Carga horária semanal prevista: 12 horas (6 horas de atividades presenciais; 6 horas de estudo).
+Créditos: 4 integralizáveis; Carga horária semanal prevista: 8 horas (4 horas de atividades presenciais; 4 horas de estudo).
 
-### PRÉ-REQUISITOS: 
-[Inserir pré-requisitos conforme SIGAA]
+### PRÉ-REQUISITOS:
+Para cursar a disciplina, é necessário ter sido aprovado em **pelo menos uma disciplina do Bloco 1 E pelo menos uma disciplina do Bloco 2**:
+
+**Bloco 1 (Cálculo / Equações Diferenciais):**
+- MAT0048 – Equações Diferenciais 1; **OU**
+- FGA0127 – Equações Diferenciais Ordinárias; **OU**
+- MAT0027 – Cálculo 3 (a ser substituído por MAT0026 – Cálculo 2 no novo PPC, em 2027).
+
+**E**
+
+**Bloco 2 (Programação / Computação):**
+- CIC0004 – Algoritmos e Programação de Computadores; **OU**
+- CIC0088 – Computação Básica; **OU**
+- CIC0007 – Introdução à Ciência da Computação.
 
 
 ---
@@ -34,4 +46,4 @@ Créditos: 6 integralizáveis (90h); Carga horária semanal prevista: 12 horas (
 
 ### Detalhes sobre a Oferta mais recente na UnB | FCTE:
 
-[SnSist - Wiki](https://github.com/chaffim/SnSist/wiki)
+[SNSIST - Wiki](https://github.com/chaffim/SNSIST/wiki)
