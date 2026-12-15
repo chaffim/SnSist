@@ -1,5 +1,5 @@
-# SNSIST
-**Sinais e Sistemas para Engenharia (SNSIST)**
+# SnSist
+**Sinais e Sistemas para Engenharia (SnSist)**
 <br />
 
 *Disciplina Obrigatória de Graduação em Engenharia Eletrônica da Universidade de Brasília - UnB*
@@ -46,4 +46,4 @@ Para cursar a disciplina, é necessário ter sido aprovado em **pelo menos uma d
 
 ### Detalhes sobre a Oferta mais recente na UnB | FCTE:
 
-[SNSIST - Wiki](https://github.com/chaffim/SNSIST/wiki)
+[SNSIST - Wiki](https://github.com/chaffim/SnSist/wiki)
