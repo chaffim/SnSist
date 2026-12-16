@@ -244,6 +244,24 @@
             min-width: 190px;
         }
 
+        .prereq-block-title {
+            display: block;
+            font-weight: 600;
+            color: #006633;
+            margin-top: 8px;
+        }
+
+        .prereq-connector {
+            display: inline-block;
+            font-weight: 700;
+            color: #003366;
+            background: #e6edf3;
+            padding: 1px 10px;
+            border-radius: 6px;
+            margin: 6px 0 2px 0;
+            font-size: 0.9rem;
+        }
+
         .prereq-list {
             list-style: disc;
             padding-left: 20px;
@@ -547,11 +565,22 @@
                 <div class="detail-full">
                     <span class="detail-label">Pré-requisitos</span>
                     <div class="detail-value">
-                        Para cursar a disciplina, é necessário ter sido aprovado em <strong>uma</strong> das seguintes combinações de componentes curriculares:
+                        Para cursar a disciplina, é necessário ter sido aprovado em <strong>pelo menos uma disciplina do Bloco 1</strong> <strong>E</strong> <strong>pelo menos uma disciplina do Bloco 2</strong>:
+
+                        <span class="prereq-block-title">Bloco 1 (Cálculo / Equações Diferenciais):</span>
                         <ul class="prereq-list">
-                            <li><strong>MAT 113051</strong> – Cálculo 3 <strong>E</strong> <strong>CIC 113476</strong> – Algoritmos e Programação de Computadores; <strong>OU</strong></li>
-                            <li><strong>MAT 113051</strong> – Cálculo 3 <strong>E</strong> <strong>CIC 116301</strong> – Computação Básica; <strong>OU</strong></li>
-                            <li><strong>MAT 113051</strong> – Cálculo 3 <strong>E</strong> <strong>CIC 113913</strong> – Introdução à Ciência da Computação.</li>
+                            <li><strong>MAT0048</strong> – Equações Diferenciais 1; <strong>OU</strong></li>
+                            <li><strong>FGA0127</strong> – Equações Diferenciais Ordinárias; <strong>OU</strong></li>
+                            <li><strong>MAT0027</strong> – Cálculo 3 <em>(a ser substituído em 2027 no novo PPC por <strong>MAT0026</strong> – Cálculo 2)</em>.</li>
+                        </ul>
+
+                        <span class="prereq-connector">E</span>
+
+                        <span class="prereq-block-title">Bloco 2 (Programação / Computação):</span>
+                        <ul class="prereq-list">
+                            <li><strong>CIC0004</strong> – Algoritmos e Programação de Computadores; <strong>OU</strong></li>
+                            <li><strong>CIC0088</strong> – Computação Básica; <strong>OU</strong></li>
+                            <li><strong>CIC0007</strong> – Introdução à Ciência da Computação.</li>
                         </ul>
                     </div>
                 </div>
