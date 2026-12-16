@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnSist - Marcus Chaffim</title>
+    <style>
+        /* --- Reset & base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #1e1e1e;
+            background: #ffffff;
+            padding: 16px clamp(12px, 3vw, 40px);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background: #ffffff;
+            padding: 24px clamp(12px, 3vw, 48px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Logo no topo (100x100 quadrado) --- */
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-container img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* --- Tipografia --- */
+        .main-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #003366;
+            text-align: center;
+            border-bottom: 3px solid #e6edf3;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: #1e1e1e;
+            text-align: center;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #006633;
+            text-align: center;
+            word-break: break-word;
+            margin-bottom: 6px;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: #e6edf3;
+            color: #003366;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin: 4px 0 8px 0;
+        }
+
+        .prof-info {
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .prof-info .prof-link {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.88rem;
+            color: #3a4a5a;
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 8px;
+            color: #1e1e1e;
+            text-align: left;
+            width: 100%;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #3a4a5a;
+            margin-top: -4px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 7px;
+            color: #003366;
+            width: 100%;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 6px;
+            color: #006633;
+            width: 100%;
+        }
+
+        p {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #1e1e1e;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #1e1e1e;
+        }
+
+        strong {
+            color: #003366;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.92em;
+            background: #eef3f8;
+            color: #003366;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        /* --- Links padrão --- */
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+            word-break: break-word;
+            transition: color 0.15s;
+        }
+
+        a:hover {
+            color: #003366;
+        }
+
+        .link-list {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 14px 0;
+            width: 100%;
+            text-align: left;
+        }
+
+        .link-list li {
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+            color: #1e1e1e;
+        }
+
+        .link-list li a {
+            font-weight: 500;
+        }
+
+        /* --- Detalhes em grade (responsivo para qualquer largura) --- */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: minmax(190px, 260px) 1fr;
+            gap: 6px 20px;
+            margin: 12px 0 8px 0;
+            padding: 14px 18px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            border-left: 4px solid #003366;
+            width: 100%;
+            align-items: baseline;
+        }
+
+        .detail-row {
+            display: contents;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #003366;
+            text-align: left;
+            padding: 2px 0;
+        }
+
+        .detail-value {
+            color: #1e1e1e;
+            text-align: left;
+            padding: 2px 0;
+        }
+
+        .detail-full {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            padding: 6px 0 0 0;
+            border-top: 1px dashed #dce3ec;
+            margin-top: 4px;
+        }
+
+        .detail-full .detail-label {
+            min-width: 190px;
+        }
+
+        .prereq-list {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .prereq-list li {
+            margin-bottom: 2px;
+        }
+
+        /* --- Listas de ementa, objetivos, programa, apoio e bibliografia --- */
+        .content-list {
+            width: 100%;
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .content-list li {
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+            color: #1e1e1e;
+        }
+
+        .content-list li strong {
+            color: #003366;
+        }
+
+        .support-box {
+            width: 100%;
+            margin: 6px 0 14px 0;
+            padding: 14px 18px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            border-left: 4px solid #006633;
+        }
+
+        .support-box p {
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+
+        .support-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bib-item {
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+            padding-left: 4px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .bib-item strong {
+            color: #003366;
+        }
+
+        /* --- Barra de navegação de cada seção (Topo + Wiki + GitHub) --- */
+        .section-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #e6edf3;
+            font-size: 0.82rem;
+            color: #5a6a7a;
+        }
+
+        .section-nav a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .section-nav a:hover {
+            color: #006633;
+            text-decoration: underline;
+        }
+
+        .sep {
+            color: #8a9aaa;
+            margin: 0 4px;
+        }
+
+        /* --- Rodapé principal (duas linhas) --- */
+        .footer {
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: #1e1e1e;
+            border-top: 2px solid #e6edf3;
+            padding-top: 18px;
+            text-align: center;
+            width: 100%;
+            line-height: 1.8;
+        }
+
+        .footer-line {
+            margin-bottom: 4px;
+        }
+
+        .footer-line:last-child {
+            margin-bottom: 0;
+            color: #3a4a5a;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        .footer a:hover {
+            color: #003366;
+        }
+
+        /* --- Responsivo --- */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 10px;
+            }
+            .container {
+                padding: 16px 8px;
+            }
+            .main-title,
+            .subhead {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 1.15rem;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            p,
+            .link-list li,
+            .detail-value,
+            .content-list li,
+            .bib-item {
+                font-size: 0.96rem;
+            }
+            .detail-grid {
+                grid-template-columns: minmax(130px, 170px) 1fr;
+                gap: 4px 10px;
+                padding: 12px 14px;
+            }
+            .support-box {
+                padding: 12px 14px;
+            }
+            .course-title {
+                font-size: 1.15rem;
+            }
+            .logo-container img {
+                width: 80px;
+                height: 80px;
+            }
+            .footer,
+            .section-nav,
+            .prof-info .prof-link {
+                font-size: 0.78rem;
+            }
+            .content-list {
+                padding-left: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 8px 6px;
+            }
+            .container {
+                padding: 12px 6px;
+            }
+            .main-title,
+            .subhead {
+                font-size: 0.95rem;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+                padding: 10px 12px;
+            }
+            .course-title {
+                font-size: 1rem;
+            }
+            .logo-container img {
+                width: 60px;
+                height: 60px;
+            }
+            .footer,
+            .section-nav,
+            .prof-info .prof-link {
+                font-size: 0.72rem;
+            }
+            .content-list {
+                padding-left: 12px;
+            }
+        }
+    </style>
+</head>
+<body id="topo">
+
+    <div class="container">
+
+        <!-- CABEÇALHO -->
+        <div class="logo-container">
+            <img
+                src="https://raw.githubusercontent.com/chaffim/SnSist/main/logos/SnSist-logo_newCampuslogo.png"
+                alt="SnSist Logo"
+                width="100"
+                height="100"
+            />
+        </div>
+
+        <div class="main-title">
+            SnSist — Sinais e Sistemas para Engenharia
+        </div>
+
+        <p class="subhead">
+            <strong>Disciplina Obrigatória de Graduação em Engenharia Eletrônica</strong><br />
+            Faculdade de Ciências e Tecnologias em Engenharia - FCTE<br />
+            Universidade de Brasília – UnB
+        </p>
+
+        <p class="course-title">
+            FGA0102 – SINAIS E SISTEMAS PARA ENGENHARIA
+        </p>
+
+        <span class="course-badge">Componente Curricular Obrigatório — Engenharia Eletrônica (FCTE/UnB)</span>
+
+        <p class="prof-info">
+            <span class="highlight">Prof. Marcus Chaffim</span><br />
+            <span class="prof-link">
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span class="sep">|</span>
+                <a href="https://orcid.org/0000-0001-5876-9910" target="_blank" rel="noopener noreferrer">ORCID</a>
+                <span class="sep">|</span>
+                <a href="https://www.linkedin.com/in/chaffim/?locale=en-US" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span class="sep">|</span>
+                <a href="https://scholar.google.com.br/citations?user=Dp-Z0gcAAAAJ&hl=pt-BR" target="_blank" rel="noopener noreferrer">Google Acadêmico</a>
+                <span class="sep">|</span>
+                <a href="https://linktr.ee/chaffim" target="_blank" rel="noopener noreferrer">Linktree</a>
+            </span>
+        </p>
+
+        <!-- ========== PLANO DE ENSINO E INFORMAÇÕES DA OFERTA ========== -->
+        <section id="plano-de-ensino">
+            <h2>📄 Plano de Ensino 2024-01 e Informações da Oferta</h2>
+            <p class="section-subtitle">Sinais e Sistemas para Engenharia — Análise Matemática de Sinais e Sistemas Lineares em Tempo Contínuo e Discreto</p>
+
+            <ul class="link-list">
+                <li>
+                    <a href="https://github.com/chaffim/SnSist/tree/main/docs" target="_blank" rel="noopener noreferrer">
+                        Acesse o plano de ensino e os documentos da disciplina (pasta docs/ no GitHub)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">
+                        Acesse a Wiki da disciplina (SnSist – Wiki no GitHub)
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/chaffim/SnSist" target="_blank" rel="noopener noreferrer">
+                        Acesse o repositório de scripts, materiais e exemplos (GitHub SnSist)
+                    </a>
+                </li>
+            </ul>
+
+            <div class="detail-grid">
+                <div class="detail-row">
+                    <span class="detail-label">Semestre de referência</span>
+                    <span class="detail-value">2024/01 — Turma 01 (<code>246M34</code>)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Código / Natureza</span>
+                    <span class="detail-value"><strong>FGA0102</strong> — Sinais e Sistemas para Engenharia (Obrigatória)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Modalidade</span>
+                    <span class="detail-value">Presencial (aulas expositivas teóricas e aplicações computacionais)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Créditos e Carga Horária</span>
+                    <span class="detail-value">6 integralizáveis (90 horas totais — 6 horas semanais em sala de aula)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Horário e Local</span>
+                    <span class="detail-value">Segundas, quartas e sextas-feiras, 10h00 às 11h50 — Sala SS / Termofluidos, UnB – Campus do Gama (FCTE)</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Ambiente virtual (Moodle)</span>
+                    <span class="detail-value"><a href="https://aprender3.unb.br" target="_blank" rel="noopener noreferrer">Aprender3 UnB</a> — Sala: <em>FGA0102 – SINAIS E SISTEMAS PARA ENGENHARIA (SnSist) – Turma 01 - 2024.01</em></span>
+                </div>
+
+                <div class="detail-full">
+                    <span class="detail-label">Pré-requisitos</span>
+                    <div class="detail-value">
+                        Para cursar a disciplina, é necessário ter sido aprovado em <strong>uma</strong> das seguintes combinações de componentes curriculares:
+                        <ul class="prereq-list">
+                            <li><strong>MAT 113051</strong> – Cálculo 3 <strong>E</strong> <strong>CIC 113476</strong> – Algoritmos e Programação de Computadores; <strong>OU</strong></li>
+                            <li><strong>MAT 113051</strong> – Cálculo 3 <strong>E</strong> <strong>CIC 116301</strong> – Computação Básica; <strong>OU</strong></li>
+                            <li><strong>MAT 113051</strong> – Cálculo 3 <strong>E</strong> <strong>CIC 113913</strong> – Introdução à Ciência da Computação.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="detail-full">
+                    <span class="detail-label">Conhecimentos prévios desejáveis</span>
+                    <div class="detail-value">
+                        Matemática superior (relações e funções, funções trigonométricas, séries de potências, limites, integrais e equações diferenciais) e lógica de programação de computadores (computação básica, laços de repetição, desvios condicionais e manipulações de memória).
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki SnSist</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== EMENTA ========== -->
+        <section id="ementa">
+            <h2>📘 Ementa</h2>
+            <ol class="content-list">
+                <li>Introdução às Variáveis Complexas;</li>
+                <li>Sistemas Lineares e Invariantes no Tempo;</li>
+                <li>Convolução e Séries de Fourier;</li>
+                <li>Transformada de Fourier em Tempo Contínuo;</li>
+                <li>Transformada de Laplace;</li>
+                <li>Teorema da Amostragem;</li>
+                <li>Transformada de Fourier em Tempo Discreto;</li>
+                <li>Transformada Z;</li>
+                <li>Resíduos para a Transformada Z inversa.</li>
+            </ol>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki SnSist</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== OBJETIVOS ========== -->
+        <section id="objetivos">
+            <h2>🎯 Objetivos</h2>
+            <ul class="content-list">
+                <li>Apresentar os conceitos e a formulação matemática para o entendimento de sinais (de uma ou mais dimensões);</li>
+                <li>Aplicar a teoria de análise de sistemas (sobretudo os lineares) ao contexto da engenharia;</li>
+                <li>Proporcionar conhecimentos básicos para a formulação teórica e o cômputo de operações realizadas por sistemas;</li>
+                <li>Desenvolver manipulações sobre sinais digitais a serem processados usando ferramentas computacionais;</li>
+                <li>Elaborar análises de sistemas em tempo contínuo e em tempo discreto para extração de parâmetros de interesse;</li>
+                <li>Fixar conceitos e metodologias que propiciem estudos posteriores em áreas avançadas como, por exemplo, Princípios de Controle e de Telecomunicações, Processamento Digital de Sinais (Processamento Digital de Imagens, Compressão e Codificação de Sinais, Imagens e Vídeo etc.).</li>
+            </ul>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki SnSist</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== PROGRAMA ========== -->
+        <section id="programa">
+            <h2>📖 Programa</h2>
+            <ol class="content-list">
+                <li><strong>Introdução às Variáveis Complexas</strong>: aritmética com números complexos, notação retangular, notação polar, valor absoluto e ângulo no gráfico de Gauss;</li>
+                <li><strong>Sistemas Lineares e Invariantes no Tempo</strong>: definição de sinais, definição de sistemas, sinais básicos, tipos de sistemas e propriedades de sistemas;</li>
+                <li><strong>Convolução e Séries de Fourier</strong>: cálculo de convolução e função de transferência; representação de funções periódicas via Série de Fourier em Tempo Contínuo (SFTC);</li>
+                <li><strong>Transformada de Fourier em Tempo Contínuo</strong>: cálculo da transformada de Fourier em tempo contínuo e de sua inversa, propriedades das transformadas de Fourier em tempo contínuo, resolução de equações diferenciais utilizando transformada de Fourier em tempo contínuo e funções de transferência;</li>
+                <li><strong>Transformada de Laplace</strong>: cálculo da transformada de Laplace e de sua inversa, propriedades das transformadas de Laplace, funções de transferência, sistemas diferenciais representados pela transformada de Laplace e relação da Transformada de Laplace com a Transformada de Fourier em tempo contínuo;</li>
+                <li><strong>Amostragem</strong>: relação da transformada de Fourier com a amostragem, teoria de Nyquist, frequência de Nyquist e frequência de amostragem;</li>
+                <li><strong>Transformada de Fourier em Tempo Discreto</strong>: cálculo da transformada de Fourier em tempo discreto e de sua inversa, propriedades das transformadas de Fourier em tempo discreto, resolução de equações de diferenças utilizando transformada de Fourier em tempo discreto e funções de transferência;</li>
+                <li><strong>Transformada Z</strong>: cálculo da transformada Z, técnicas para cálculo da transformada Z inversa, propriedades da transformada Z, funções de transferência, sistemas a diferenças representados pela transformada Z e relação da transformada Z com a transformada de Laplace e com a transformada de Fourier em tempo discreto;</li>
+                <li><strong>Resíduos para a Transformada Z inversa</strong>: Teorema dos resíduos e o cálculo da transformada Z inversa pelo teorema dos resíduos.</li>
+            </ol>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki SnSist</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== PLANEJAMENTO PEDAGÓGICO, FERRAMENTAS E AVALIAÇÃO ========== -->
+        <section id="materiais-apoio">
+            <h2>💻 Planejamento Pedagógico, Ferramentas e Avaliação</h2>
+            <p class="section-subtitle">
+                <strong>Ferramentas computacionais e ambiente:</strong>
+                <a href="https://www.gnu.org/software/octave/download" target="_blank" rel="noopener noreferrer">GNU Octave</a>
+                <span class="sep">&middot;</span>
+                <a href="https://www.anaconda.com/" target="_blank" rel="noopener noreferrer">Python 3.x (Anaconda)</a>
+                <span class="sep">&middot;</span>
+                <a href="https://aprender3.unb.br" target="_blank" rel="noopener noreferrer">Moodle Aprender3</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist" target="_blank" rel="noopener noreferrer">Repositório GitHub SnSist</a>
+            </p>
+
+            <div class="support-box">
+                <p>
+                    <strong>Recursos Computacionais e Dinâmica das Aulas:</strong><br />
+                    Aulas presenciais expositivas articulando fundamentação teórica e experimentação computacional com <strong>GNU Octave</strong> (<a href="https://www.gnu.org/software/octave/download" target="_blank" rel="noopener noreferrer">gnu.org/software/octave/download</a>) e <strong>Python 3.x / Anaconda</strong> (<a href="https://www.anaconda.com/" target="_blank" rel="noopener noreferrer">anaconda.com</a>) para cálculo numérico e plotagem de gráficos. Notas de aula, listas de exercícios e atividades extraclasse são gerenciadas no ambiente virtual <a href="https://aprender3.unb.br" target="_blank" rel="noopener noreferrer">Moodle Aprender3</a>.
+                </p>
+                <p>
+                    <strong>Critérios de Avaliação e Aprovação (Plano 2024/01):</strong><br />
+                    A disciplina é organizada em três módulos avaliados presencialmente por meio de três provas modulares (<code>P1</code>, <code>P2</code> e <code>P3</code>) e uma avaliação final computacional abrangendo todo o conteúdo (<code>P4</code>), com Média Final dada por <strong>MF = 0,2 &middot; P1 + 0,3 &middot; P2 + 0,3 &middot; P3 + 0,2 &middot; P4</strong>. Para <code>P1</code>, <code>P2</code> e <code>P3</code> são propostas listas de exercícios que conferem bônus à respectiva prova (não entregue: 0; parcialmente entregue: 0,1 a 0,6; completo: 1,0 ponto), além de até 0,5 ponto extra na MF por desempenho em atividades computacionais e controles de leitura no Aprender3. A aprovação exige <strong>MF &ge; 5,0</strong> e frequência mínima de <strong>75%</strong> (percentual de faltas <strong>PF &le; 25%</strong>, aferido em duas chamadas por aula — no início e nos 10 minutos finais).
+                </p>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki SnSist</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== BIBLIOGRAFIA ========== -->
+        <section id="referencias">
+            <h2>📚 Referências Bibliográficas</h2>
+
+            <div class="support-box">
+                <p>
+                    <strong>Acesso remoto via BCE-UnB:</strong> os livros indicados com link digital estão disponíveis pelas bases de e-books da Universidade de Brasília gerenciadas pela Biblioteca Central (<em>Biblioteca Virtual Pearson</em> e <em>Minha Biblioteca</em>). Para visualizar, utilize suas credenciais institucionais (<strong>CPF</strong> e <strong>senha de empréstimo de livros</strong> usada na BCE-UnB) conforme orientações disponíveis na página de <a href="https://bce.unb.br/bases-de-dados-de-acesso-restrito/" target="_blank" rel="noopener noreferrer">Bases de Dados e Ebooks de Acesso Restrito da BCE-UnB</a>.
+                </p>
+                <p>
+                    Para consulta a outros títulos e ao acervo físico indicado pelos números de chamada abaixo, acesse o <a href="https://www.bce.unb.br/" target="_blank" rel="noopener noreferrer">sítio principal da BCE-UnB</a>.
+                </p>
+            </div>
+
+            <h3>Bibliografia Básica</h3>
+
+            <div class="bib-item">
+                <strong>A. V. Oppenheim, A. S. Willsky e S. H. Nawab</strong> (2010), <em>Sinais e Sistemas</em>, 2ª ed. São Paulo, SP: Pearson, 568 p. ISBN: 9788576055044. Número de chamada (BCE-UnB): <code>621.391 O62s =690 2. ed.</code> <a href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/2352/pdf/0" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Pearson (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>B. P. Lathi</strong> (2014), <em>Sinais e Sistemas Lineares</em>, 2ª ed. Porto Alegre, RS: Bookman / Grupo A, 856 p. ISBN: 9788560031139. Número de chamada (BCE-UnB): <code>621.391 L352L =690 2. ed.</code> <a href="https://integrada.minhabiblioteca.com.br/books/9788577803910" target="_blank" rel="noopener noreferrer">Minha Biblioteca (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>S. S. Haykin e B. Van Veen</strong> (2007), <em>Sinais e Sistemas</em>. Porto Alegre, RS: Bookman, 668 p. ISBN: 9788573077414. Número de chamada (BCE-UnB): <code>621.391.8 H419s =690</code>
+            </div>
+            <div class="bib-item">
+                <strong>B. Girod, R. Rabenstein e A. Stenger</strong> (2003), <em>Sinais e Sistemas</em>. Rio de Janeiro, RJ: LTC / Grupo GEN, 340 p. ISBN: 8521613644. Número de chamada (BCE-UnB): <code>621.391 G526s =690</code>
+            </div>
+
+            <h3>Bibliografia Complementar</h3>
+
+            <div class="bib-item">
+                <strong>M. J. Roberts</strong> (2009), <em>Fundamentos de Sinais e Sistemas</em>. Porto Alegre: ArtMed / Grupo A. ISBN: 9788563308573. <a href="https://integrada.minhabiblioteca.com.br/books/9788563308573" target="_blank" rel="noopener noreferrer">Minha Biblioteca (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>H. Hsu</strong> (2011), <em>Sinais e Sistemas</em>, 2ª ed., Coleção Schaum. Porto Alegre: Bookman Editora, 508 p. ISBN: 9788577809387.
+            </div>
+            <div class="bib-item">
+                <strong>J. Carvalho, E. Gurjão e L. Veloso</strong> (2015), <em>Introdução à Análise de Sinais e Sistemas</em>. Elsevier Brasil, 280 p. ISBN: 9788535282375.
+            </div>
+            <div class="bib-item">
+                <strong>J. Geromel e G. S. Deaecto</strong> (2019), <em>Análise Linear de Sinais: Teoria, Ensaios Práticos e Exercícios</em>. Editora Blucher, 334 p. ISBN: 9788521215783. <a href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/184006/pdf/0" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Pearson (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>J. H. McClellan, R. W. Schafer e M. A. Yoder</strong> (2016), <em>DSP First</em>, 2nd ed. Boston, MA, USA: Pearson, 562 p. ISBN: 9780136019251. Número de chamada (BCE-UnB): <code>621.38 M126d 2. ed.</code>
+            </div>
+            <div class="bib-item">
+                <strong>L. Chaparro e A. Akan</strong> (2018), <em>Signals and Systems using MATLAB</em>. Burlington, MA, USA: Academic Press, 816 p. ISBN: 9780128142042.
+            </div>
+            <div class="bib-item">
+                <strong>A. Palamides e A. Veloni</strong> (2010), <em>Signals and Systems Laboratory with MATLAB</em>. Boca Raton, FL, USA: CRC Press, 567 p. ISBN: 9781439830550.
+            </div>
+            <div class="bib-item">
+                <strong>P. S. R. Diniz, E. A. B. da Silva e S. L. Netto</strong> (2014), <em>Processamento Digital de Sinais: Projeto e Análise de Sistemas</em>, 2ª ed. Porto Alegre: Bookman / Grupo A, 976 p. ISBN: 9788582601235 (E-book ISBN: 9788582601242). Número de chamada (BCE-UnB): <code>621.39 D585p 2.ed.</code> <a href="https://integrada.minhabiblioteca.com.br/books/9788582601242" target="_blank" rel="noopener noreferrer">Minha Biblioteca (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>A. V. Oppenheim e R. W. Schafer</strong> (2013), <em>Processamento em Tempo Discreto de Sinais</em>. Editora Pearson, 692 p. ISBN: 9788581431024. <a href="https://plataforma.bvirtual.com.br/Leitor/Publicacao/3625/pdf/0" target="_blank" rel="noopener noreferrer">Biblioteca Virtual Pearson (BCE-UnB)</a>
+            </div>
+            <div class="bib-item">
+                <strong>L. Tan e J. Jiang</strong> (2019), <em>Digital Signal Processing: Fundamentals and Applications</em>, 3rd ed. London, U.K.: Elsevier / Academic Press, 903 p. ISBN: 9780128150719. Número de chamada (BCE-UnB): <code>621.391 T161d 3. ed.</code>
+            </div>
+            <div class="bib-item">
+                <strong>J. A. Nalon</strong> (2009), <em>Introdução ao Processamento Digital de Sinais</em>. Rio de Janeiro: LTC / Grupo GEN. ISBN: 9788521626152. <a href="https://integrada.minhabiblioteca.com.br/books/978-85-216-2615-2" target="_blank" rel="noopener noreferrer">Minha Biblioteca (BCE-UnB)</a>
+            </div>
+
+            <div class="section-nav">
+                <a href="#topo">&uarr; Topo</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki SnSist</a>
+                <span class="sep">&middot;</span>
+                <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub (Prof. Marcus Chaffim) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- ========== RODAPÉ PRINCIPAL ========== -->
+        <footer class="footer">
+            <div class="footer-line">
+                <a href="https://github.com/chaffim/SnSist" target="_blank" rel="noopener noreferrer">SnSist</a>
+                <span class="sep">|</span>
+                <a href="https://github.com/chaffim/SnSist/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+                <span class="sep">|</span>
+                <a href="https://eletronica.unb.br/" target="_blank" rel="noopener noreferrer">Engenharia Eletrônica</a>
+                <span class="sep">|</span>
+                <a href="https://fcte.unb.br/" target="_blank" rel="noopener noreferrer">Faculdade de Ciências e Tecnologias em Engenharia</a>
+                <span class="sep">|</span>
+                <a href="https://www.unb.br/" target="_blank" rel="noopener noreferrer">Universidade de Brasília</a>
+            </div>
+            <div class="footer-line">
+                &middot; Prof. Marcus Chaffim - <a href="https://github.com/chaffim/unb" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
